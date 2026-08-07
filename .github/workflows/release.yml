@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   publish:
@@ -35,10 +36,16 @@ jobs:
       - name: Test
         run: xvfb-run -a npm test
 
+      - name: Azure login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          auth-type: OIDC
+
       - name: Publish to VS Code Marketplace
-        run: npx @vscode/vsce publish -p "$VSCE_PAT" --no-git-tag-version --no-update-package-json
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: npx @vscode/vsce publish --azure-credential --no-git-tag-version --no-update-package-json
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
