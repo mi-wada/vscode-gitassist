@@ -36,7 +36,7 @@ If you prefer a different shortcut, you can customize it in your `keybindings.js
 
 ## Requirements
 
-- Visual Studio Code 1.106.1 or later.
+- Visual Studio Code 1.125.0 or later.
 
 ## Install
 
