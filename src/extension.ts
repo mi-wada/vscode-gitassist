@@ -28,7 +28,7 @@ async function copyGitHubPermalink() {
 	}
 
 	const repository = git.getRepository(editor.document.uri);
-	if (!repository || !repository.state.HEAD) {
+	if (!repository?.state.HEAD) {
 		vscode.window.showErrorMessage(
 			"Could not find a Git repository for this file.",
 		);
