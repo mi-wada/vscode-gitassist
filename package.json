@@ -1,0 +1,85 @@
+{
+	"name": "gitassist",
+	"publisher": "mi-wada",
+	"displayName": "Git Assist",
+	"description": "Git/GitHub helper commands. Copy a GitHub permalink for the current selection.",
+	"version": "0.0.1",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/mi-wada/vscode-gitassist"
+	},
+	"keywords": [
+		"git",
+		"github",
+		"permalink",
+		"link"
+	],
+	"categories": [
+		"Other"
+	],
+	"engines": {
+		"vscode": "^1.106.1"
+	},
+	"main": "./dist/extension.js",
+	"activationEvents": [
+		"onCommand:gitassist.copyGitHubPermalink"
+	],
+	"contributes": {
+		"commands": [
+			{
+				"command": "gitassist.copyGitHubPermalink",
+				"title": "Copy GitHub Permalink",
+				"category": "gitassist"
+			}
+		],
+		"keybindings": [
+			{
+				"command": "gitassist.copyGitHubPermalink",
+				"key": "ctrl+; ctrl+c",
+				"mac": "cmd+; cmd+c",
+				"when": "editorTextFocus && resourceScheme == file"
+			}
+		],
+		"menus": {
+			"editor/lineNumber/context": [
+				{
+					"command": "gitassist.copyGitHubPermalink",
+					"when": "config.git.enabled && resourceScheme == file",
+					"group": "1_cutcopypaste@2"
+				}
+			],
+			"editor/context": [
+				{
+					"command": "gitassist.copyGitHubPermalink",
+					"when": "config.git.enabled && resourceScheme == file",
+					"group": "1_cutcopypaste@2"
+				}
+			]
+		}
+	},
+	"scripts": {
+		"vscode:prepublish": "npm run package",
+		"compile": "npm run check-types && npm run lint && node esbuild.js",
+		"watch:esbuild": "node esbuild.js --watch",
+		"watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+		"package": "npm run check-types && npm run lint && node esbuild.js --production",
+		"compile-tests": "tsc -p . --outDir out",
+		"watch-tests": "tsc -p . -w --outDir out",
+		"pretest": "npm run compile-tests && npm run compile && npm run lint",
+		"check-types": "tsc --noEmit",
+		"test": "vscode-test",
+		"lint": "biome check",
+		"lint:fix": "biome check --write --unsafe",
+		"release": "vsce publish"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.3.9",
+		"@types/mocha": "10.0.10",
+		"@types/node": "22.x",
+		"@types/vscode": "1.107.0",
+		"@vscode/test-cli": "0.0.12",
+		"@vscode/test-electron": "2.5.2",
+		"esbuild": "0.27.1",
+		"typescript": "5.9.3"
+	}
+}
