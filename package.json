@@ -3,7 +3,7 @@
 	"publisher": "mi-wada",
 	"displayName": "Git Assist",
 	"description": "Git/GitHub helper commands. Copy a GitHub permalink for the current selection.",
-	"version": "0.0.1",
+	"version": "0.0.2",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/mi-wada/vscode-gitassist"
